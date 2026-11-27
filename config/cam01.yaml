@@ -1,0 +1,82 @@
+camera_id: cam01
+process_hz: 10                  # sub-sample input to this rate
+bag_classes:
+  24: backpack
+  26: handbag
+  28: suitcase
+kp_conf_min: 0.3
+
+detection:
+  conf_enter: 0.28              # lowered from 0.35 per Appendix C.4 to capture floor bags
+  conf_keep: 0.15
+  dedupe_iou: 0.5
+  dedupe_contain: 0.8
+
+entity:
+  confirm_hits: 5
+  missed_ttl: 5.0
+  occluded_ttl: 15.0
+  resurrect_window: 120.0
+  static:
+    enter_disp_w: 0.25
+    enter_time: 2.0
+    exit_disp_w: 0.6
+    exit_time: 0.5
+    exit_disp_hard_w: 1.2
+
+person:
+  ghost_ttl: 10.0
+  exited_ttl: 300.0
+  max_speed_h_per_s: 1.5
+  ground_scale:
+    min_samples: 30
+    vertical_stretch: 1.0
+
+interaction:
+  hold_enter: 0.6
+  hold_exit: 0.3
+  hold_enter_time: 0.3
+  hold_exit_time: 0.5
+  carrier_window: 8.0
+  carrier_min_mean: 0.4
+  ambiguity_ratio: 0.7
+  drop_min_separation_h: 0.3    # Appendix C.5: carrier separation displacement
+
+ownership:
+  third_party_counts: false
+  orphan_policy: ignore         # ignore | long_clock | alert_only_if_new
+  warmup_s: 2.0
+  prov_window: 10.0
+  prov_dist_h: 0.8
+
+presence:
+  d_near_h: 1.2                 # ~2.0 meters (1.2 * 1.7m)
+  d_far_h: 1.8                  # ~3.0 meters (1.8 * 1.7m)
+  far_confirm: 1.5
+  near_confirm: 1.0
+  occ_grace: 8.0
+  pause_max: 20.0
+
+clock:
+  t_warn: 3.0
+  t_alarm: 6.0
+  t_orphan: 60.0
+  vanish_grace: 60.0
+
+events:
+  cooldown: 120.0
+  repeat_alarm_min_interval: 300.0
+  group_radius_h: 1.5
+  max_alarms_per_minute: 3
+  reminder_interval: null
+
+use_pose:
+  held: true
+  pickup: true
+  foot: true
+  height_ref: true
+  appearance: false
+
+ignore_zones: []
+exit_zones: []                  # frame border bands or polygons
+named_zones: []
